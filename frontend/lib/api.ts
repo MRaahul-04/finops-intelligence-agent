@@ -23,37 +23,23 @@ import type {
 } from "@/lib/types";
 
 const LOCAL_API_BASE_URL = "http://localhost:8000";
+const PROXY_API_BASE_URL = "/finops-api";
 
 function trimTrailingSlash(value: string): string {
   return value.replace(/\/+$/, "");
 }
 
-function inferRenderApiBaseUrl(): string | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  const { protocol, hostname } = window.location;
-  if (hostname.endsWith(".onrender.com") && hostname.includes("finops-intelligence-frontend")) {
-    const apiHostname = hostname.replace("finops-intelligence-frontend", "finops-intelligence-api");
-    return `${protocol}//${apiHostname}`;
-  }
-
-  return null;
-}
-
 function resolveApiBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  if (configured) {
-    const normalizedConfigured = trimTrailingSlash(configured);
-    if (normalizedConfigured !== LOCAL_API_BASE_URL) {
-      return normalizedConfigured;
+  if (typeof window !== "undefined") {
+    if (!configured) {
+      return PROXY_API_BASE_URL;
     }
-  }
-
-  const inferred = inferRenderApiBaseUrl();
-  if (inferred) {
-    return trimTrailingSlash(inferred);
+    if (configured.startsWith("/")) {
+      return trimTrailingSlash(configured);
+    }
+    // Browser calls use same-origin proxy to avoid cross-origin preflight issues.
+    return PROXY_API_BASE_URL;
   }
 
   return configured ? trimTrailingSlash(configured) : LOCAL_API_BASE_URL;
@@ -62,12 +48,16 @@ function resolveApiBaseUrl(): string {
 export const API_BASE_URL = resolveApiBaseUrl();
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const headers = new Headers(init?.headers ?? {});
+  const method = (init?.method ?? "GET").toUpperCase();
+  const hasBody = init?.body !== undefined && init?.body !== null;
+  if (hasBody && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
+    headers,
     cache: "no-store",
   });
 

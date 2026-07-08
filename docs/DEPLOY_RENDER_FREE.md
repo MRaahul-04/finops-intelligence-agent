@@ -19,7 +19,7 @@ A root `render.yaml` is included and defines:
 1. `finops-intelligence-api` (FastAPI backend, free web service)
 2. `finops-intelligence-frontend` (Next.js frontend, free web service)
 
-The frontend auto-points to the backend using Render service-to-service environment variable wiring.
+The frontend uses a same-origin proxy path (`/finops-api`) and forwards to the backend URL via Render service-to-service environment variable wiring. This avoids browser-side CORS/preflight issues on restricted corporate networks.
 
 ## Deploy steps
 
@@ -36,6 +36,10 @@ The frontend auto-points to the backend using Render service-to-service environm
 1. Open the backend service in Render.
 2. Confirm `FINOPS_CORS_ORIGINS` equals your frontend URL.
 3. Save and redeploy backend.
+4. In frontend service env, confirm:
+   - `NEXT_PUBLIC_API_BASE_URL=/finops-api`
+   - `FINOPS_BACKEND_URL` is linked from `finops-intelligence-api` `RENDER_EXTERNAL_URL`
+5. Redeploy frontend.
 
 ## Free-tier limitations (important for demo)
 

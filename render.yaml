@@ -52,8 +52,10 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: NEXT_PUBLIC_API_BASE_URL
+      - key: FINOPS_BACKEND_URL
         fromService:
           type: web
           name: finops-intelligence-api
           envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: /finops-api
