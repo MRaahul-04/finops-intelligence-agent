@@ -22,7 +22,44 @@ import type {
   TraceObservabilityResponse,
 } from "@/lib/types";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+const LOCAL_API_BASE_URL = "http://localhost:8000";
+
+function trimTrailingSlash(value: string): string {
+  return value.replace(/\/+$/, "");
+}
+
+function inferRenderApiBaseUrl(): string | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  const { protocol, hostname } = window.location;
+  if (hostname.endsWith(".onrender.com") && hostname.includes("finops-intelligence-frontend")) {
+    const apiHostname = hostname.replace("finops-intelligence-frontend", "finops-intelligence-api");
+    return `${protocol}//${apiHostname}`;
+  }
+
+  return null;
+}
+
+function resolveApiBaseUrl(): string {
+  const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  if (configured) {
+    const normalizedConfigured = trimTrailingSlash(configured);
+    if (normalizedConfigured !== LOCAL_API_BASE_URL) {
+      return normalizedConfigured;
+    }
+  }
+
+  const inferred = inferRenderApiBaseUrl();
+  if (inferred) {
+    return trimTrailingSlash(inferred);
+  }
+
+  return configured ? trimTrailingSlash(configured) : LOCAL_API_BASE_URL;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {

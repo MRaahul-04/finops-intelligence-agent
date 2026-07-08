@@ -863,7 +863,7 @@ export function FinOpsCommandCenter() {
 
         {findings.isError || roi.isError || audit.isError ? (
           <Card className="border-rose-300/20 bg-rose-950/20 text-rose-100">
-            One or more API calls failed. Confirm the FastAPI backend is running on http://localhost:8000 and CORS allows http://localhost:3000.
+            One or more API calls failed. Confirm the backend URL in NEXT_PUBLIC_API_BASE_URL and ensure FINOPS_CORS_ORIGINS allows this frontend domain.
           </Card>
         ) : null}
       </div>
