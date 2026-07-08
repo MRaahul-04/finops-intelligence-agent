@@ -1,0 +1,161 @@
+{
+  "version": "2026.06.sprint2",
+  "scenarios": [
+    {
+      "scenario_id": "full-enterprise-cost-war-room",
+      "name": "Enterprise Cost War Room",
+      "summary": "Runs a cross-functional cost incident across cloud, SaaS, workforce, and vendor operations.",
+      "business_unit": "Global Delivery Operations",
+      "risk_level": "critical",
+      "estimated_duration_seconds": 60,
+      "narrative_steps": [
+        "A Jenkins production deployment triggers Terraform capacity expansion for checkout APIs.",
+        "The cloud agent detects idle and over-provisioned EC2 spend with production guardrails.",
+        "The license agent finds unused premium design seats in a delivery team.",
+        "The workforce agent identifies billability leakage on a strategic modernization program.",
+        "The vendor agent detects invoice rate-card variance and recommends a dispute workflow.",
+        "The orchestrator ranks findings by impact, chooses HITL where governance risk is high, and records an audit trail."
+      ],
+      "events": [
+        {
+          "event_id": "evt-s2-cloud-prod-001",
+          "event_type": "terraform_apply_completed",
+          "source": "jenkins",
+          "domain": "cloud",
+          "resource_id": "ec2-prod-checkout-surge-41",
+          "service": "EC2",
+          "cloud_provider": "aws",
+          "team": "Retail Delivery",
+          "project": "Customer Checkout",
+          "environment": "production",
+          "monthly_cost": 6840,
+          "previous_monthly_cost": 2280,
+          "cpu_utilization": 2.9,
+          "memory_utilization": 31.5,
+          "created_by": "jenkins",
+          "terraform_module": "checkout-api-autoscale-module",
+          "jenkins_job": "checkout-prod-bluegreen-deploy",
+          "timestamp": "2026-06-21T20:30:00Z"
+        },
+        {
+          "event_id": "evt-s2-license-001",
+          "event_type": "saas_license_snapshot",
+          "source": "license_simulator",
+          "domain": "license",
+          "app_name": "DesignSuite Enterprise",
+          "service": "DesignSuite Enterprise",
+          "team": "Experience Design",
+          "assigned_seats": 140,
+          "active_users": 88,
+          "unit_price": 72,
+          "monthly_cost": 10080,
+          "last_used_days": 45,
+          "timestamp": "2026-06-21T20:31:00Z"
+        },
+        {
+          "event_id": "evt-s2-workforce-001",
+          "event_type": "workforce_utilization_snapshot",
+          "source": "workforce_simulator",
+          "domain": "workforce",
+          "employee_id": "emp-8842",
+          "resource_id": "emp-8842",
+          "role": "Senior Cloud Engineer",
+          "team": "Banking Delivery",
+          "project": "Core Banking Modernization",
+          "monthly_cost": 9400,
+          "bench_days": 12,
+          "billable_utilization": 34,
+          "allocation_percent": 40,
+          "timestamp": "2026-06-21T20:32:00Z"
+        },
+        {
+          "event_id": "evt-s2-vendor-001",
+          "event_type": "vendor_invoice_received",
+          "source": "vendor_portal_simulator",
+          "domain": "vendor",
+          "vendor_name": "CloudOps Managed Services",
+          "invoice_id": "inv-2026-06-777",
+          "resource_id": "inv-2026-06-777",
+          "service": "CloudOps Managed Services",
+          "team": "Infrastructure Operations",
+          "project": "Managed Cloud Support",
+          "invoice_amount": 61500,
+          "billed_rate": 152,
+          "contracted_rate": 125,
+          "billed_hours": 410,
+          "monthly_cost": 61500,
+          "timestamp": "2026-06-21T20:33:00Z"
+        }
+      ]
+    },
+    {
+      "scenario_id": "cloud-post-deploy-cost-spike",
+      "name": "Cloud Post-Deploy Cost Spike",
+      "summary": "Simulates a production deployment that creates expensive idle compute capacity.",
+      "business_unit": "Retail Platform",
+      "risk_level": "high",
+      "estimated_duration_seconds": 30,
+      "narrative_steps": [
+        "Jenkins completes a production deployment.",
+        "Terraform provisions additional compute capacity.",
+        "The cloud agent detects low utilization and high projected monthly cost.",
+        "The action engine forces human approval because the asset is production tagged."
+      ],
+      "events": [
+        {
+          "event_id": "evt-s2-cloud-only-001",
+          "event_type": "cloud_resource_created",
+          "source": "terraform",
+          "domain": "cloud",
+          "resource_id": "ec2-prod-api-99",
+          "service": "EC2",
+          "cloud_provider": "aws",
+          "team": "Retail Platform",
+          "project": "Checkout Acceleration",
+          "environment": "production",
+          "monthly_cost": 5120,
+          "previous_monthly_cost": 900,
+          "cpu_utilization": 3.4,
+          "memory_utilization": 24,
+          "created_by": "jenkins",
+          "terraform_module": "api-autoscale-module",
+          "jenkins_job": "checkout-api-prod-deploy",
+          "timestamp": "2026-06-21T20:34:00Z"
+        }
+      ]
+    },
+    {
+      "scenario_id": "vendor-invoice-dispute",
+      "name": "Vendor Invoice Dispute",
+      "summary": "Simulates a contract governance issue caused by rate-card overbilling.",
+      "business_unit": "Infrastructure Operations",
+      "risk_level": "critical",
+      "estimated_duration_seconds": 25,
+      "narrative_steps": [
+        "A managed services invoice lands in the simulated vendor portal.",
+        "The vendor agent compares billed rate, contracted rate, and billed hours.",
+        "The orchestrator recommends a human-led dispute workflow with evidence."
+      ],
+      "events": [
+        {
+          "event_id": "evt-s2-vendor-only-001",
+          "event_type": "vendor_invoice_received",
+          "source": "vendor_portal_simulator",
+          "domain": "vendor",
+          "vendor_name": "CloudOps Managed Services",
+          "invoice_id": "inv-2026-06-991",
+          "resource_id": "inv-2026-06-991",
+          "service": "CloudOps Managed Services",
+          "team": "Infrastructure Operations",
+          "project": "Managed Cloud Support",
+          "invoice_amount": 47250,
+          "billed_rate": 150,
+          "contracted_rate": 125,
+          "billed_hours": 315,
+          "monthly_cost": 47250,
+          "timestamp": "2026-06-21T20:35:00Z"
+        }
+      ]
+    }
+  ]
+}

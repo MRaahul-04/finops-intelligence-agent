@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: finops-intelligence-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    autoDeployTrigger: commit
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: FINOPS_ENVIRONMENT
+        value: demo
+      - key: FINOPS_LOG_LEVEL
+        value: INFO
+      - key: FINOPS_DATABASE_PATH
+        value: /tmp/finops.db
+      - key: FINOPS_DATA_DIR
+        value: ./app/data
+      - key: FINOPS_ENABLE_CHROMA
+        value: "false"
+      - key: FINOPS_ENABLE_OPENAI_SCORING
+        value: "false"
+      - key: FINOPS_ENABLE_REDIS_QUEUE
+        value: "false"
+      - key: FINOPS_ACTION_AUTO_ENABLED
+        value: "false"
+      - key: FINOPS_REQUIRE_API_KEY
+        value: "false"
+      - key: FINOPS_ENABLE_MOCK_INTEGRATIONS
+        value: "true"
+      - key: FINOPS_POLICY_NEVER_AUTO_IN_PROD
+        value: "true"
+      - key: FINOPS_POLICY_BLOCK_NON_REVERSIBLE_AUTO
+        value: "true"
+      - key: FINOPS_CORS_ORIGINS
+        fromService:
+          type: web
+          name: finops-intelligence-frontend
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: finops-intelligence-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_BASE_URL
+        fromService:
+          type: web
+          name: finops-intelligence-api
+          envVarKey: RENDER_EXTERNAL_URL

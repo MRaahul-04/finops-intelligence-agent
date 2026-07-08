@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: ./backend
+    container_name: finops-api
+    env_file:
+      - .env.example
+    environment:
+      FINOPS_DATABASE_PATH: /app/data/finops.db
+      FINOPS_CHROMA_PATH: /app/data/chroma
+      FINOPS_DATA_DIR: /app/app/data
+      FINOPS_REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - finops-data:/app/data
+    depends_on:
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz').read()"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    container_name: finops-frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: finops-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  finops-data:
+  redis-data:

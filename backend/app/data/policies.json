@@ -1,0 +1,29 @@
+{
+  "version": "2026.06.sprint1",
+  "policies": [
+    {
+      "policy_id": "POL-CLOUD-001",
+      "name": "Production cloud remediation requires owner approval",
+      "domain": "cloud",
+      "rule": "production resources require HITL before stop, delete, resize, or network-impacting action"
+    },
+    {
+      "policy_id": "POL-FIN-001",
+      "name": "Material monthly waste threshold",
+      "domain": "all",
+      "rule": "findings with estimated monthly waste >= 5000 require HITL"
+    },
+    {
+      "policy_id": "POL-LIC-001",
+      "name": "Unused license reclamation",
+      "domain": "license",
+      "rule": "unused license pools may be reclaimed after app owner validation"
+    },
+    {
+      "policy_id": "POL-VEN-001",
+      "name": "Vendor invoice dispute threshold",
+      "domain": "vendor",
+      "rule": "rate-card variance above 100 requires invoice dispute workflow"
+    }
+  ]
+}

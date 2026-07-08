@@ -1,0 +1,12 @@
+{
+  "contracts": [
+    {
+      "vendor_name": "CloudOps Managed Services",
+      "contract_id": "MSA-CLOUDOPS-2026",
+      "role": "Cloud Support Engineer",
+      "contracted_rate": 125,
+      "currency": "USD",
+      "sla_credit_clause": "5% monthly service credit for P1 breach beyond response SLA"
+    }
+  ]
+}
