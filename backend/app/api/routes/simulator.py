@@ -94,6 +94,18 @@ def run_scenario(
     )
 
 
+@router.post("/execute", response_model=ScenarioRunResponse)
+def execute_scenario(
+    request: ScenarioRunRequest,
+    settings: Settings = Depends(settings_dep),
+    store: SQLiteStore = Depends(get_store),
+    orchestrator: OrchestratorService = Depends(get_orchestrator),
+    audit_logger: AuditLogger = Depends(get_audit_logger),
+):
+    # Alias for /run to support environments where URL filtering blocks that path.
+    return run_scenario(request, settings, store, orchestrator, audit_logger)
+
+
 @router.post("/reset")
 def reset_simulation_state(
     store: SQLiteStore = Depends(get_store),

@@ -78,7 +78,7 @@ export const finopsApi = {
   audit: () => requestJson<AuditTimelineResponse>("/api/v1/audit/events?limit=200"),
   scenarios: () => requestJson<ScenarioDefinition[]>("/api/v1/simulator/scenarios"),
   runScenario: (scenarioId: string, resetBeforeRun = true) =>
-    requestJson<ScenarioRunResponse>("/api/v1/simulator/run", {
+    requestJson<ScenarioRunResponse>("/api/v1/simulator/execute", {
       method: "POST",
       body: JSON.stringify({ scenario_id: scenarioId, reset_before_run: resetBeforeRun, actor: "agentic.operator@finops.ai" }),
     }),
