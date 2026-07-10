@@ -8,6 +8,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .tmp/
+.idea/
 coverage.xml
 htmlcov/
 .DS_Store
@@ -15,5 +16,9 @@ backend/data/
 backend/.env
 node_modules/
 .next/
+frontend/.env.local
+frontend/.frontend-dev.err.log
+frontend/.frontend-dev.out.log
+frontend/tsconfig.tsbuildinfo
 dist/
 build/

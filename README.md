@@ -246,12 +246,17 @@ All backend variables use the `FINOPS_` prefix.
 Frontend:
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+NEXT_PUBLIC_API_BASE_URL=/finops-api
+FINOPS_BACKEND_URL=http://localhost:8000
 ```
+
+Recommended pattern:
+- Keep `NEXT_PUBLIC_API_BASE_URL=/finops-api` for local, Docker, and Render.
+- Set `FINOPS_BACKEND_URL` per environment:
+  - local dev: `http://localhost:8000`
+  - Docker Compose: `http://api:8000`
+  - Render: backend service `RENDER_EXTERNAL_URL`
 
 ## Safety defaults
 
 Sprint 2 still does not call real cloud provider APIs, SaaS APIs, HR systems, or vendor systems. Remediation is simulated and auditable by design. Production integrations should be added only after policy controls, approval thresholds, audit logs, and rollback playbooks are implemented.
-#   f i n o p s - i n t e l l i g e n c e - a g e n t 
- 
- 

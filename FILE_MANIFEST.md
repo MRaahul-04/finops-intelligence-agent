@@ -1,18 +1,11 @@
 # File Manifest
 
-Sprint 2 operational-ready package contents.
+Project file inventory (tracked files present in workspace).
 
 - `.dockerignore`
 - `.env.example`
 - `.gitignore`
 - `.vscode/settings.json`
-- `Dockerfile`
-- `FILE_MANIFEST.md`
-- `Makefile`
-- `OPERATIONAL_READINESS.md`
-- `README.md`
-- `VERIFICATION_REPORT.md`
-- `backend/Dockerfile`
 - `backend/app/__init__.py`
 - `backend/app/actions/__init__.py`
 - `backend/app/actions/decision_engine.py`
@@ -30,6 +23,7 @@ Sprint 2 operational-ready package contents.
 - `backend/app/api/routes/events.py`
 - `backend/app/api/routes/findings.py`
 - `backend/app/api/routes/health.py`
+- `backend/app/api/routes/innovation.py`
 - `backend/app/api/routes/metrics.py`
 - `backend/app/api/routes/policies.py`
 - `backend/app/api/routes/simulator.py`
@@ -62,6 +56,8 @@ Sprint 2 operational-ready package contents.
 - `backend/app/orchestrator/graph.py`
 - `backend/app/orchestrator/service.py`
 - `backend/app/orchestrator/state.py`
+- `backend/app/policies/__init__.py`
+- `backend/app/policies/engine.py`
 - `backend/app/queue/__init__.py`
 - `backend/app/queue/redis_queue.py`
 - `backend/app/queue/worker.py`
@@ -71,6 +67,7 @@ Sprint 2 operational-ready package contents.
 - `backend/app/scoring/llm_impact_scorer.py`
 - `backend/app/simulator/__init__.py`
 - `backend/app/simulator/scenarios.py`
+- `backend/Dockerfile`
 - `backend/pytest.ini`
 - `backend/requirements.txt`
 - `backend/tests/conftest.py`
@@ -82,11 +79,13 @@ Sprint 2 operational-ready package contents.
 - `compose.debug.yaml`
 - `compose.yaml`
 - `docker-compose.yml`
-- `docs/SPRINT2_DEMO_GUIDE.md`
+- `Dockerfile`
+- `docs/DEPLOY_RENDER_FREE.md`
 - `docs/HACKATHON_INTEGRATION_ROADMAP.md`
+- `docs/SPRINT2_DEMO_GUIDE.md`
+- `FILE_MANIFEST.md`
 - `frontend/.env.example`
-- `frontend/Dockerfile`
-- `frontend/README.md`
+- `frontend/app/finops-action/[action]/route.ts`
 - `frontend/app/globals.css`
 - `frontend/app/layout.tsx`
 - `frontend/app/page.tsx`
@@ -95,24 +94,33 @@ Sprint 2 operational-ready package contents.
 - `frontend/components/dashboard/executive-hero.tsx`
 - `frontend/components/dashboard/findings-table.tsx`
 - `frontend/components/dashboard/finops-command-center.tsx`
+- `frontend/components/dashboard/innovation-console.tsx`
 - `frontend/components/dashboard/roi-cards.tsx`
 - `frontend/components/dashboard/savings-chart.tsx`
 - `frontend/components/dashboard/scenario-simulator.tsx`
 - `frontend/components/ui/badge.tsx`
 - `frontend/components/ui/button.tsx`
 - `frontend/components/ui/card.tsx`
+- `frontend/Dockerfile`
 - `frontend/eslint.config.mjs`
 - `frontend/lib/api.ts`
 - `frontend/lib/query-provider.tsx`
 - `frontend/lib/types.ts`
 - `frontend/lib/utils.ts`
-- `frontend/next-env.d.ts`
 - `frontend/next.config.ts`
+- `frontend/next-env.d.ts`
 - `frontend/package.json`
+- `frontend/package-lock.json`
 - `frontend/postcss.config.mjs`
+- `frontend/README.md`
 - `frontend/tsconfig.json`
+- `Makefile`
+- `OPERATIONAL_READINESS.md`
+- `README.md`
+- `render.yaml`
 - `scripts/check_package_hygiene.py`
 - `scripts/cleanup_workspace.py`
 - `scripts/verify_operational.py`
 - `scripts/verify_sprint1.py`
 - `scripts/verify_sprint2.py`
+- `VERIFICATION_REPORT.md`

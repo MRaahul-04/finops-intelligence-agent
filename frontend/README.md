@@ -22,7 +22,11 @@ Start the backend first:
 
 ```powershell
 cd backend
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item ..\.env.example .env
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -54,5 +58,6 @@ http://localhost:3000
 ## Environment
 
 ```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+NEXT_PUBLIC_API_BASE_URL=/finops-api
+FINOPS_BACKEND_URL=http://localhost:8000
 ```
