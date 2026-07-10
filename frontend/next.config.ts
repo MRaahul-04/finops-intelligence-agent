@@ -9,7 +9,11 @@ function resolveBackendOrigin(): string {
     process.env.FINOPS_BACKEND_URL?.trim() ??
     process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ??
     "http://localhost:8000";
-  return trimTrailingSlash(configured);
+  if (configured.startsWith("http://") || configured.startsWith("https://")) {
+    return trimTrailingSlash(configured);
+  }
+  // Prevent self-rewrite loops when a relative public base is configured.
+  return "http://localhost:8000";
 }
 
 const nextConfig: NextConfig = {
