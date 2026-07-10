@@ -397,13 +397,24 @@ python .\scripts\check_package_hygiene.py
 
 ---
 
-## ☁️ Free deployment for hackathon
+## ☁️ Free deployment for hackathon (**Use this to access Deployed Agentic App**)
 
 Use the Render Blueprint path documented in:
 
 - `docs/DEPLOY_RENDER_FREE.md`
 
 The repository includes a root `render.yaml` that deploys both backend and frontend as free Render web services and provides a public shareable URL for demos.
+
+### Render cold-start wake-up sequence (free tier)
+
+If services have spun down due to inactivity, wake them in this order:
+
+1. Open backend health endpoint first and wait for a healthy response:
+   - [Backend health](https://finops-intelligence-api.onrender.com/healthz)
+2. Then open frontend:
+   - [Frontend dashboard](https://finops-intelligence-frontend.onrender.com/)
+
+This ensures the frontend syncs cleanly with a live backend after cold start.
 
 ---
 
